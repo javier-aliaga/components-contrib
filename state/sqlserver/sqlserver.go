@@ -457,7 +457,7 @@ func (s *SQLServer) KeysLike(ctx context.Context, req *state.KeysLikeRequest) (*
 	var query string
 	if req.PageSize != nil && *req.PageSize > 0 {
 		pageSize = *req.PageSize
-		take := int64(pageSize + 1)
+		take := int64(pageSize) + 1
 
 		query = fmt.Sprintf(`
 SELECT TOP (@take) CAST([Key] AS NVARCHAR(MAX))
